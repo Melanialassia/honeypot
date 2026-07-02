@@ -1,8 +1,8 @@
 const express = require("express");
 const morgan = require("morgan");
 const chalk = require("chalk");
-const redisClient = require("./src/configuration/redis");
 const apiRoutes = require("./src/routes/api");
+const redisRoutes = require("./src/routes/redis");
 const adminRoutes = require("./src/routes/admin");
 
 const app = express();
@@ -32,10 +32,7 @@ app.use(
 );
 app.use(apiRoutes);
 app.use(adminRoutes);
-app.get("/reset", async (req, res) => {
-  await redisClient.flushAll();
-  res.json({ message: "Redis reseteado" });
-});
+app.use(redisRoutes);
 
 // errores globales
 app.use((err, req, res, next) => {
